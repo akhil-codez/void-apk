@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,6 +37,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CenterFocusWeak
 import androidx.compose.material.icons.outlined.CreateNewFolder
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
@@ -44,6 +47,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -54,7 +58,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -72,6 +80,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.model.SpatialMediaItem
+import com.example.model.VoidSettings
 import com.example.spatial.FocusPhase
 import com.example.spatial.VoidGLSurfaceView
 import com.example.ui.components.VoidGlassSurface
@@ -85,6 +94,8 @@ import com.example.ui.overlays.SettingsOverlay
 import com.example.ui.theme.LocalVoidTokens
 import com.example.ui.theme.VoidTheme
 import kotlinx.coroutines.delay
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun VoidScreen(viewModel: VoidViewModel) {
@@ -335,7 +346,7 @@ fun VoidScreen(viewModel: VoidViewModel) {
                     .align(Alignment.TopCenter)
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
             ) {
                 Box(
                     modifier = Modifier
@@ -347,60 +358,107 @@ fun VoidScreen(viewModel: VoidViewModel) {
                         IconButton(
                             onClick = { viewModel.setSearchOpen(true) },
                             modifier = Modifier
-                                .align(Alignment.CenterStart)
+                                .align(Alignment.TopStart)
                                 .testTag("top_search_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Search,
                                 contentDescription = stringResource(R.string.cd_search),
                                 tint = tokens.primaryContent,
-                                modifier = Modifier.size(21.dp)
+                                modifier = Modifier.size(22.dp)
                             )
                         }
                     }
 
-                    // Top-center minimal VOID branding
+                    // Top-center VOID orbital wordmark + tracked uppercase subtitle
                     if (settings.showBranding) {
                         Column(
                             modifier = Modifier
-                                .align(Alignment.Center)
-                                .padding(horizontal = 56.dp),
+                                .align(Alignment.TopCenter)
+                                .padding(top = 10.dp, start = 56.dp, end = 56.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                // Subtle dimensional ring emblem
-                                Canvas(modifier = Modifier.size(10.dp)) {
-                                    drawCircle(
-                                        color = tokens.primaryContent.copy(alpha = 0.72f),
-                                        radius = size.minDimension * 0.44f,
-                                        style = Stroke(width = 1.1.dp.toPx())
-                                    )
-                                    drawCircle(
-                                        color = tokens.primaryContent.copy(alpha = 0.9f),
-                                        radius = 1.3.dp.toPx(),
-                                        center = Offset(size.width * 0.82f, size.height * 0.25f)
+                                val letterStyle = MaterialTheme.typography.titleMedium.copy(
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    letterSpacing = 0.sp
+                                )
+                                Text(
+                                    text = "V",
+                                    style = letterStyle,
+                                    color = tokens.primaryContent
+                                )
+                                Box(contentAlignment = Alignment.Center) {
+                                    Canvas(modifier = Modifier.size(20.dp)) {
+                                        val pivot = Offset(size.width * 0.5f, size.height * 0.5f)
+                                        rotate(degrees = -42f, pivot = pivot) {
+                                            val ovalTopLeft = Offset(-13.dp.toPx(), 1.dp.toPx())
+                                            val ovalSize = Size(46.dp.toPx(), 17.5.dp.toPx())
+                                            val arcBrush = Brush.linearGradient(
+                                                colors = listOf(
+                                                    tokens.primaryContent.copy(alpha = 0.14f),
+                                                    tokens.primaryContent.copy(alpha = 0.42f),
+                                                    Color(0xFFF2F0FF).copy(alpha = 0.96f)
+                                                ),
+                                                start = Offset(ovalTopLeft.x, ovalTopLeft.y + ovalSize.height),
+                                                end = Offset(ovalTopLeft.x + ovalSize.width, ovalTopLeft.y)
+                                            )
+                                            val haloBrush = Brush.linearGradient(
+                                                colors = listOf(
+                                                    Color.Transparent,
+                                                    tokens.ambientGlow.copy(alpha = 0.34f)
+                                                ),
+                                                start = Offset(ovalTopLeft.x, ovalTopLeft.y + ovalSize.height),
+                                                end = Offset(ovalTopLeft.x + ovalSize.width, ovalTopLeft.y)
+                                            )
+                                            drawOval(
+                                                brush = haloBrush,
+                                                topLeft = ovalTopLeft,
+                                                size = ovalSize,
+                                                style = Stroke(width = 3.2.dp.toPx())
+                                            )
+                                            drawOval(
+                                                brush = arcBrush,
+                                                topLeft = ovalTopLeft,
+                                                size = ovalSize,
+                                                style = Stroke(width = 1.15.dp.toPx())
+                                            )
+                                        }
+                                    }
+                                    Text(
+                                        text = "O",
+                                        style = letterStyle,
+                                        color = tokens.primaryContent
                                     )
                                 }
                                 Text(
-                                    text = stringResource(R.string.brand_wordmark),
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.Light,
-                                        letterSpacing = 7.sp
-                                    ),
-                                    color = tokens.primaryContent,
-                                    maxLines = 1
+                                    text = "I",
+                                    style = letterStyle,
+                                    color = tokens.primaryContent
+                                )
+                                Text(
+                                    text = "D",
+                                    style = letterStyle,
+                                    color = tokens.primaryContent
                                 )
                             }
                             if (settings.showSignature && settings.creatorSignature.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(10.dp))
                                 Text(
-                                    text = settings.creatorSignature,
-                                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
-                                    color = tokens.secondaryContent,
+                                    text = settings.creatorSignature.uppercase(Locale.getDefault()),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 9.5.sp,
+                                        fontWeight = FontWeight.Normal,
+                                        letterSpacing = 3.1.sp
+                                    ),
+                                    color = tokens.secondaryContent.copy(alpha = 0.86f),
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -410,14 +468,14 @@ fun VoidScreen(viewModel: VoidViewModel) {
                     IconButton(
                         onClick = { viewModel.setSettingsOpen(true) },
                         modifier = Modifier
-                            .align(Alignment.CenterEnd)
+                            .align(Alignment.TopEnd)
                             .testTag("top_settings_button")
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Tune,
                             contentDescription = stringResource(R.string.cd_settings),
                             tint = tokens.primaryContent,
-                            modifier = Modifier.size(21.dp)
+                            modifier = Modifier.size(22.dp)
                         )
                     }
                 }
@@ -441,16 +499,16 @@ fun VoidScreen(viewModel: VoidViewModel) {
                 )
             }
 
-            // Bottom floating region: Overview clusters, Multi-selection dock, Recenter & Album selector
+            // Bottom floating region: Overview clusters, Multi-selection dock, Recenter, Smoked-glass Pill & 3-dash indicator
             if (showChrome) {
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(bottom = 14.dp, start = 16.dp, end = 16.dp),
+                        .padding(bottom = 8.dp, start = 16.dp, end = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (uiState.isIndexing) {
                         Row(
@@ -520,63 +578,154 @@ fun VoidScreen(viewModel: VoidViewModel) {
                             onClearSelection = { viewModel.clearSelection() }
                         )
                     } else if (uiState.isHudVisible) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.alpha(settings.iconOpacity)
-                        ) {
-                            if (settings.showAlbumLabel && uiState.allItems.isNotEmpty()) {
-                                val count = uiState.visibleAlbumItems.size
-                                val countPart = if (settings.showMediaCount) {
-                                    val unit = if (count == 1) "memory" else "memories"
-                                    " · $count $unit"
-                                } else ""
-                                Box(
-                                    modifier = Modifier
-                                        .heightIn(min = 44.dp)
-                                        .clip(CircleShape)
-                                        .clickable { viewModel.setAlbumSheetOpen(true) }
-                                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                                        .testTag("bottom_album_selector"),
-                                    contentAlignment = Alignment.Center
+                        AnimatedVisibility(visible = uiState.showRecenter && uiState.allItems.isNotEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .heightIn(min = 44.dp)
+                                    .clip(CircleShape)
+                                    .background(tokens.glassSurface.copy(alpha = 0.62f))
+                                    .border(0.6.dp, tokens.glassBorder, CircleShape)
+                                    .clickable { viewModel.recenterCamera() }
+                                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                                    .testTag("recenter_button"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.CenterFocusWeak,
+                                        contentDescription = stringResource(R.string.cd_recenter),
+                                        tint = tokens.primaryContent,
+                                        modifier = Modifier.size(14.dp)
+                                    )
                                     Text(
-                                        text = "${uiState.activeAlbum.name}$countPart",
-                                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
-                                        color = tokens.secondaryContent,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
+                                        text = stringResource(R.string.action_recenter),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = tokens.primaryContent
                                     )
                                 }
                             }
+                        }
 
-                            AnimatedVisibility(visible = uiState.showRecenter && uiState.allItems.isNotEmpty()) {
+                        if (settings.showAlbumLabel && uiState.allItems.isNotEmpty()) {
+                            val count = uiState.visibleAlbumItems.size
+                            val formattedCount = remember(count) {
+                                NumberFormat.getIntegerInstance(Locale.getDefault()).format(count)
+                            }
+                            val pillLabel = if (settings.showMediaCount) {
+                                "${uiState.activeAlbum.name}  ·  $formattedCount"
+                            } else {
+                                uiState.activeAlbum.name
+                            }
+                            val pillFill = if (tokens.isLightEnvironment) {
+                                Color(0xD9FFFFFF)
+                            } else {
+                                Color(0xC20D0E15)
+                            }
+                            val pillBorderBrush = Brush.linearGradient(
+                                colors = listOf(
+                                    tokens.primaryContent.copy(alpha = 0.52f),
+                                    tokens.glassBorder.copy(alpha = 0.55f),
+                                    tokens.primaryContent.copy(alpha = 0.14f)
+                                ),
+                                start = Offset(0f, 0f),
+                                end = Offset(220f, 95f)
+                            )
+
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.alpha(settings.iconOpacity)
+                            ) {
                                 Box(
                                     modifier = Modifier
-                                        .heightIn(min = 44.dp)
+                                        .minimumInteractiveComponentSize()
+                                        .heightIn(min = 46.dp)
                                         .clip(CircleShape)
-                                        .background(tokens.glassSurface.copy(alpha = 0.55f))
-                                        .border(0.6.dp, tokens.glassBorder, CircleShape)
-                                        .clickable { viewModel.recenterCamera() }
-                                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                                        .testTag("recenter_button"),
+                                        .background(pillFill)
+                                        .border(0.85.dp, pillBorderBrush, CircleShape)
+                                        .clickable { viewModel.setAlbumSheetOpen(true) }
+                                        .padding(horizontal = 18.dp, vertical = 11.dp)
+                                        .testTag("bottom_album_selector"),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.CenterFocusWeak,
-                                            contentDescription = stringResource(R.string.cd_recenter),
-                                            tint = tokens.primaryContent,
-                                            modifier = Modifier.size(14.dp)
+                                            imageVector = Icons.Outlined.Layers,
+                                            contentDescription = null,
+                                            tint = tokens.primaryContent.copy(alpha = 0.88f),
+                                            modifier = Modifier.size(16.dp)
                                         )
                                         Text(
-                                            text = stringResource(R.string.action_recenter),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = tokens.primaryContent
+                                            text = pillLabel,
+                                            style = MaterialTheme.typography.labelMedium.copy(
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Normal,
+                                                letterSpacing = 0.25.sp
+                                            ),
+                                            color = tokens.primaryContent.copy(alpha = 0.92f),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
+                                        Icon(
+                                            imageVector = Icons.Outlined.KeyboardArrowDown,
+                                            contentDescription = "Choose universe",
+                                            tint = tokens.secondaryContent.copy(alpha = 0.88f),
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+
+                                // 3-dash universe indicator strip directly beneath pill
+                                val activeDash = when (uiState.activeAlbum.id) {
+                                    VoidSettings.ALBUM_FAVORITES_ID -> 0
+                                    VoidSettings.ALBUM_ALL_ID -> 1
+                                    else -> 2
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    for (slot in 0..2) {
+                                        val isActive = slot == activeDash
+                                        Box(
+                                            modifier = Modifier
+                                                .defaultMinSize(minWidth = 30.dp, minHeight = 28.dp)
+                                                .clickable(
+                                                    interactionSource = remember { MutableInteractionSource() },
+                                                    indication = null
+                                                ) {
+                                                    when (slot) {
+                                                        0 -> {
+                                                            val fav = uiState.albums.find { it.id == VoidSettings.ALBUM_FAVORITES_ID }
+                                                            if (fav != null) viewModel.switchAlbum(fav.id)
+                                                            else viewModel.setAlbumSheetOpen(true)
+                                                        }
+                                                        1 -> viewModel.switchAlbum(VoidSettings.ALBUM_ALL_ID)
+                                                        2 -> {
+                                                            val nextTarget = uiState.albums.find { it.id == VoidSettings.ALBUM_VIDEOS_ID }
+                                                                ?: uiState.albums.firstOrNull { !it.isVirtual }
+                                                            if (nextTarget != null) viewModel.switchAlbum(nextTarget.id)
+                                                            else viewModel.setAlbumSheetOpen(true)
+                                                        }
+                                                    }
+                                                },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(width = 20.dp, height = 2.5.dp)
+                                                    .clip(CircleShape)
+                                                    .background(
+                                                        if (isActive) tokens.primaryContent.copy(alpha = 0.92f)
+                                                        else tokens.secondaryContent.copy(alpha = 0.34f)
+                                                    )
+                                            )
+                                        }
                                     }
                                 }
                             }

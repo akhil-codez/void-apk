@@ -62,7 +62,8 @@ object SpatialArrangementEngine {
             val rng = Random(seed)
 
             val aspect = item.aspectRatio.coerceIn(0.38f, 2.65f)
-            val (planeW, planeH) = computeWorldDimensions(aspect, settings.photoSizeScale)
+            val heroSizeBoost = if (mode == ArrangementMode.CHRONOLOGICAL && index == 0) 1.16f else 1.0f
+            val (planeW, planeH) = computeWorldDimensions(aspect, settings.photoSizeScale * heroSizeBoost)
 
             // Normalized progression across collection
             val t = if (total <= 1) 0.1f else index.toFloat() / (total - 1).toFloat()
@@ -73,17 +74,54 @@ object SpatialArrangementEngine {
 
             when (mode) {
                 ArrangementMode.CHRONOLOGICAL -> {
-                    // Organic helical depth river: newest in front-center view, older receding into Z
-                    val angle = index * goldenAngle + (rng.nextFloat() - 0.5f) * 0.35f
-                    val radius = if (index == 0) {
-                        0.15f
-                    } else {
-                        (0.45f + sqrt(index.toFloat()) * 0.92f) * densitySpread
+                    when (index) {
+                        0 -> {
+                            // Centered foreground hero plane
+                            baseX = -0.02f
+                            baseY = -0.03f
+                            baseZ = -2.65f
+                        }
+                        1 -> {
+                            // Upper-left mid-ground tilted showcase
+                            baseX = -1.42f * settings.photoSpacingScale
+                            baseY = 1.05f * settings.photoSpacingScale
+                            baseZ = -4.55f
+                        }
+                        2 -> {
+                            // Upper-right deeper mid-ground card
+                            baseX = 1.12f * settings.photoSpacingScale
+                            baseY = 1.48f * settings.photoSpacingScale
+                            baseZ = -5.65f
+                        }
+                        3 -> {
+                            // Mid-right framing card
+                            baseX = 1.48f * settings.photoSpacingScale
+                            baseY = 0.08f * settings.photoSpacingScale
+                            baseZ = -4.85f
+                        }
+                        4 -> {
+                            // Lower-left framing card
+                            baseX = -1.36f * settings.photoSpacingScale
+                            baseY = -1.18f * settings.photoSpacingScale
+                            baseZ = -5.10f
+                        }
+                        5 -> {
+                            // Lower-right foreground-edge wide anchor
+                            baseX = 1.24f * settings.photoSpacingScale
+                            baseY = -1.62f * settings.photoSpacingScale
+                            baseZ = -4.35f
+                        }
+                        else -> {
+                            // Deep void golden-angle constellation receding into Z
+                            val adj = index - 5
+                            val angle = adj * goldenAngle + (rng.nextFloat() - 0.5f) * 0.45f
+                            val radius = (1.15f + sqrt(adj.toFloat()) * 1.02f) * densitySpread
+                            baseX = cos(angle) * radius * 0.94f
+                            baseY = sin(angle) * radius * 1.02f
+                            val zCurve = Math.pow(t.toDouble(), 0.72).toFloat()
+                            baseZ = -7.4f - zCurve * (depthRange * 0.88f) - rng.nextFloat() * 1.8f
+                        }
                     }
-                    baseX = cos(angle) * radius * 0.92f
-                    baseY = sin(angle) * radius * 0.98f
-                    val zCurve = Math.pow(t.toDouble(), 0.78).toFloat()
-                    baseZ = MAX_WORLD_Z - zCurve * depthRange - rng.nextFloat() * 1.4f
                 }
 
                 ArrangementMode.ALBUM_CLUSTERS -> {
@@ -134,22 +172,42 @@ object SpatialArrangementEngine {
                 }
             }
 
-            // Collision-aware relaxation in X/Y/Z
-            val (resolvedX, resolvedY, resolvedZ) = resolveCollision(
-                x = baseX,
-                y = baseY,
-                z = baseZ,
-                w = planeW,
-                h = planeH,
-                cellSize = cellSize,
-                grid = occupiedGrid,
-                rng = rng
-            )
+            // Keep curated foreground composition intact while avoiding overlaps everywhere else
+            val (resolvedX, resolvedY, resolvedZ) = if (mode == ArrangementMode.CHRONOLOGICAL && index <= 5) {
+                insertIntoGrid(PlacedRect(baseX, baseY, baseZ, planeW, planeH), cellSize, occupiedGrid)
+                Triple(baseX, baseY, baseZ)
+            } else {
+                resolveCollision(
+                    x = baseX,
+                    y = baseY,
+                    z = baseZ,
+                    w = planeW,
+                    h = planeH,
+                    cellSize = cellSize,
+                    grid = occupiedGrid,
+                    rng = rng
+                )
+            }
 
             val rotScale = settings.photoRotationScale.coerceIn(0f, 1f)
-            val rotX = (rng.nextFloat() - 0.5f) * 7.5f * rotScale
-            val rotY = (rng.nextFloat() - 0.5f) * 11.0f * rotScale
-            val rotZ = (rng.nextFloat() - 0.5f) * 4.5f * rotScale
+            val rotX: Float
+            val rotY: Float
+            val rotZ: Float
+            if (mode == ArrangementMode.CHRONOLOGICAL && index <= 5) {
+                when (index) {
+                    0 -> { rotX = 4.5f * rotScale; rotY = -17.5f * rotScale; rotZ = -2.2f * rotScale }
+                    1 -> { rotX = -4.0f * rotScale; rotY = 21.0f * rotScale; rotZ = 3.5f * rotScale }
+                    2 -> { rotX = -6.5f * rotScale; rotY = -14.0f * rotScale; rotZ = -3.0f * rotScale }
+                    3 -> { rotX = 2.0f * rotScale; rotY = -23.0f * rotScale; rotZ = 1.8f * rotScale }
+                    4 -> { rotX = 5.5f * rotScale; rotY = 19.0f * rotScale; rotZ = -2.8f * rotScale }
+                    else -> { rotX = -9.0f * rotScale; rotY = -16.0f * rotScale; rotZ = 3.2f * rotScale }
+                }
+            } else {
+                rotX = (rng.nextFloat() - 0.5f) * 11.0f * rotScale
+                rotY = (rng.nextFloat() - 0.5f) * 18.0f * rotScale
+                rotZ = (rng.nextFloat() - 0.5f) * 6.0f * rotScale
+            }
+
             val depthLayer = ((MAX_WORLD_Z - resolvedZ) / max(1f, depthRange)).coerceIn(0f, 1f)
             val phaseOffset = rng.nextFloat() * (2f * PI.toFloat())
 

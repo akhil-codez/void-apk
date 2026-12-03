@@ -358,8 +358,9 @@ class VoidRenderer(
                 baseFog.coerceIn(0f, 0.92f)
             }
 
+            val dofDist = ((dz - 6.8f) / max(8f, maxDist * 0.65f)).coerceIn(0f, 1f)
             val dofSoftness = if (s.depthOfFieldEnabled && s.qualityPreset != QualityPreset.BATTERY_SAVER) {
-                if (isFocused) 0f else (normDist * 0.4f + focusProgress * 0.65f).coerceIn(0f, 1f)
+                if (isFocused) 0f else (dofDist * 0.92f + focusProgress * 0.72f).coerceIn(0f, 1f)
             } else {
                 0f
             }
@@ -529,17 +530,17 @@ class VoidRenderer(
             uniform float uAspect;
 
             void main() {
-                vec2 center = vec2(0.5 - uGyroOffset.x * 0.08, 0.46 + uGyroOffset.y * 0.08);
+                vec2 center = vec2(0.5 - uGyroOffset.x * 0.08, 0.49 + uGyroOffset.y * 0.08);
                 vec2 delta = vUv - center;
                 delta.x *= uAspect;
                 float distSq = dot(delta, delta);
-                float spread = mix(0.28, 1.35, uDiffusion);
-                float glow = exp(-distSq / (spread * spread)) * uGlowIntensity;
+                float spread = mix(0.24, 1.15, uDiffusion);
+                float glow = exp(-distSq / max(0.01, spread * spread)) * uGlowIntensity;
 
                 vec2 edgeDelta = (vUv - 0.5) * vec2(uAspect, 1.0);
-                float vig = smoothstep(0.35, 1.15, length(edgeDelta)) * uVignette * 0.55;
+                float vig = smoothstep(0.32, 1.12, length(edgeDelta)) * uVignette * 0.62;
 
-                vec3 col = mix(uBgColor, uGlowColor, clamp(glow, 0.0, 0.55));
+                vec3 col = mix(uBgColor, uGlowColor, clamp(glow, 0.0, 0.58));
                 col *= (1.0 - vig);
                 fragColor = vec4(col, 1.0);
             }
@@ -602,7 +603,7 @@ class VoidRenderer(
                 vec2 aspectScale = vec2(max(uPlaneAspect, 1.0), max(1.0 / uPlaneAspect, 1.0));
                 vec2 p = (vUv - 0.5) * aspectScale;
                 vec2 halfOuter = 0.5 * aspectScale;
-                float maxR = min(halfOuter.x, halfOuter.y) * 0.22;
+                float maxR = min(halfOuter.x, halfOuter.y) * 0.20;
                 float rOuter = uCornerRadius * maxR;
 
                 float dOuter = sdRoundedBox(p, halfOuter, rOuter);
@@ -611,26 +612,31 @@ class VoidRenderer(
                 }
 
                 float borderSize = 0.0;
-                if (uMaterialType == 0) borderSize = 0.014 * uFrameThickness;
+                if (uMaterialType == 0) borderSize = 0.016 * uFrameThickness;
                 else if (uMaterialType == 2) borderSize = 0.042 * uFrameThickness;
                 else if (uMaterialType == 3) borderSize = 0.055 * uFrameThickness;
 
                 vec2 halfInner = max(halfOuter - vec2(borderSize), vec2(0.05));
-                float rInner = max(0.0, rOuter - borderSize * 0.7);
+                float rInner = max(0.0, rOuter - borderSize * 0.72);
                 float dInner = sdRoundedBox(p, halfInner, rInner);
 
                 // Map UV cleanly into inner photo rectangle
-                vec2 photoUv = ((p / halfInner) * 0.5) + 0.5;
+                vec2 photoUv = clamp(((p / halfInner) * 0.5) + 0.5, 0.001, 0.999);
                 vec3 texColor = uDominantColor * 0.65;
                 if (uHasTexture > 0.5) {
-                    if (uDofSoftness > 0.08) {
-                        vec2 pxOff = vec2(0.0025 * uDofSoftness);
-                        vec3 c0 = texture(uTexture, photoUv).rgb;
-                        vec3 c1 = texture(uTexture, photoUv + vec2(pxOff.x, 0.0)).rgb;
-                        vec3 c2 = texture(uTexture, photoUv - vec2(pxOff.x, 0.0)).rgb;
-                        vec3 c3 = texture(uTexture, photoUv + vec2(0.0, pxOff.y)).rgb;
-                        vec3 c4 = texture(uTexture, photoUv - vec2(0.0, pxOff.y)).rgb;
-                        texColor = (c0 * 0.4 + (c1 + c2 + c3 + c4) * 0.15);
+                    if (uDofSoftness > 0.06) {
+                        float r1 = 0.0065 * uDofSoftness;
+                        float r2 = r1 * 0.7071;
+                        vec3 acc = texture(uTexture, photoUv).rgb * 0.22;
+                        acc += texture(uTexture, clamp(photoUv + vec2(r1, 0.0), 0.001, 0.999)).rgb * 0.11;
+                        acc += texture(uTexture, clamp(photoUv - vec2(r1, 0.0), 0.001, 0.999)).rgb * 0.11;
+                        acc += texture(uTexture, clamp(photoUv + vec2(0.0, r1), 0.001, 0.999)).rgb * 0.11;
+                        acc += texture(uTexture, clamp(photoUv - vec2(0.0, r1), 0.001, 0.999)).rgb * 0.11;
+                        acc += texture(uTexture, clamp(photoUv + vec2(r2, r2), 0.001, 0.999)).rgb * 0.085;
+                        acc += texture(uTexture, clamp(photoUv + vec2(-r2, r2), 0.001, 0.999)).rgb * 0.085;
+                        acc += texture(uTexture, clamp(photoUv + vec2(r2, -r2), 0.001, 0.999)).rgb * 0.085;
+                        acc += texture(uTexture, clamp(photoUv + vec2(-r2, -r2), 0.001, 0.999)).rgb * 0.085;
+                        texColor = acc;
                     } else {
                         texColor = texture(uTexture, photoUv).rgb;
                     }
@@ -639,21 +645,32 @@ class VoidRenderer(
 
                 vec3 surfaceColor = texColor;
 
-                // Subtle directional optical glass specular over entire plane for Material 0
+                // Directional optical geometry lighting for Spatial Glass
+                vec2 normPos = p / max(halfOuter, vec2(0.01));
+                float normLen = max(length(normPos), 0.001);
+                vec2 bevelDir = normPos / normLen;
+                vec2 lightPrimary = normalize(vec2(0.42 + uGyroOffset.x * 0.55, 0.88 - uGyroOffset.y * 0.55));
+                vec2 lightBounce = normalize(vec2(-0.48, -0.78));
+                float topLight = pow(max(dot(bevelDir, lightPrimary), 0.0001), 1.6);
+                float bounceLight = pow(max(dot(bevelDir, lightBounce), 0.0001), 2.4) * 0.45;
+                float cornerCatch = pow(clamp(abs(bevelDir.x * bevelDir.y) * 2.0, 0.0001, 1.0), 1.4) * 0.55;
+
+                // Subtle diagonal optical glass sheen across plane for Material 0
                 if (uMaterialType == 0) {
-                    float lightBand = dot(vUv - 0.5, normalize(vec2(0.65 + uGyroOffset.x * 0.5, -0.75 + uGyroOffset.y * 0.5)));
-                    float spec = exp(-pow(lightBand - 0.12, 2.0) * 18.0) * 0.12 * uReflectionIntensity;
-                    surfaceColor += uGlassTint * spec;
+                    float lightBand = dot(vUv - 0.5, normalize(vec2(0.62 + uGyroOffset.x * 0.45, -0.78 + uGyroOffset.y * 0.45)));
+                    float spec = exp(-pow(lightBand - 0.15, 2.0) * 14.0) * 0.13 * uReflectionIntensity;
+                    float upperWash = smoothstep(-0.3, 0.65, -p.y / max(halfOuter.y, 0.1)) * 0.045 * uReflectionIntensity;
+                    surfaceColor += uGlassTint * (spec + upperWash);
                 }
 
                 // Frame material border styling
                 if (dInner > 0.0) {
                     if (uMaterialType == 0) {
-                        // Spatial Glass perimeter
-                        float edgeFactor = smoothstep(0.0, borderSize, dInner);
-                        surfaceColor = mix(texColor * 0.85, uGlassTint * 0.36, 0.58 + edgeFactor * 0.25);
-                        float rim = smoothstep(-0.006, 0.0, dOuter) * uEdgeHighlight;
-                        surfaceColor += uGlassTint * rim * 0.55;
+                        // Spatial Glass translucent beveled rim
+                        float edgeFactor = smoothstep(0.0, max(borderSize, 0.001), dInner);
+                        vec3 frostedTint = mix(texColor * 1.10, uGlassTint * 0.52, 0.46 + edgeFactor * 0.28);
+                        float bevelSpec = (0.28 + topLight * 0.92 + cornerCatch * 0.65 + bounceLight) * uEdgeHighlight;
+                        surfaceColor = frostedTint + uGlassTint * bevelSpec * 0.62;
                     } else if (uMaterialType == 2) {
                         // Photographic Print warm archival matte paper
                         float grain = fract(sin(dot(vUv * 120.0, vec2(12.9898, 78.233))) * 43758.5453) * 0.03;
@@ -670,9 +687,9 @@ class VoidRenderer(
                     }
                 }
 
-                // Hairline optical edge highlight for Spatial Glass
+                // Luminous optical edge catchlight for Spatial Glass
                 if (uMaterialType == 0 && uEdgeHighlight > 0.01) {
-                    float hairline = exp(-abs(dOuter) * 320.0) * uEdgeHighlight * 0.55;
+                    float hairline = exp(-abs(dOuter) * 310.0) * (0.34 + topLight * 0.86 + cornerCatch * 0.45 + bounceLight) * uEdgeHighlight * 0.66;
                     surfaceColor += uGlassTint * hairline;
                 }
 

@@ -110,11 +110,11 @@ data class VoidSettings(
     // Environment
     val backgroundColorArgb: Int = 0xFF030305.toInt(),
     val amoledBlack: Boolean = false,
-    val ambientGlowColorArgb: Int = 0xFFB8C4DC.toInt(),
-    val ambientGlowIntensity: Float = 0.11f,
-    val atmosphericDiffusion: Float = 0.45f,
-    val vignetteIntensity: Float = 0.35f,
-    val depthFogIntensity: Float = 0.65f,
+    val ambientGlowColorArgb: Int = 0xFF9EA8D8.toInt(),
+    val ambientGlowIntensity: Float = 0.16f,
+    val atmosphericDiffusion: Float = 0.56f,
+    val vignetteIntensity: Float = 0.38f,
+    val depthFogIntensity: Float = 0.68f,
     val backgroundLighting: Boolean = true,
     val dynamicMediaGlow: Boolean = true,
 
@@ -123,11 +123,11 @@ data class VoidSettings(
     val photoDensity: Float = 1.0f,
     val photoSizeScale: Float = 1.0f,
     val photoSpacingScale: Float = 1.0f,
-    val depthDistribution: Float = 0.7f,
+    val depthDistribution: Float = 0.72f,
     val maxVisiblePhotos: Int = 96,
     val perspectiveStrength: Float = 1.0f,
     val cameraFovDeg: Float = 54f,
-    val photoRotationScale: Float = 0.35f,
+    val photoRotationScale: Float = 0.72f,
     val arrangementMode: ArrangementMode = ArrangementMode.CHRONOLOGICAL,
 
     // Motion
@@ -146,25 +146,25 @@ data class VoidSettings(
 
     // Photograph Material
     val frameMaterial: FrameMaterial = FrameMaterial.SPATIAL_GLASS,
-    val frameThickness: Float = 0.45f,
-    val cornerRadius: Float = 0.35f,
-    val glassTintArgb: Int = 0xFFE6ECFF.toInt(),
-    val glassReflectionIntensity: Float = 0.38f,
-    val edgeHighlightIntensity: Float = 0.52f,
+    val frameThickness: Float = 0.52f,
+    val cornerRadius: Float = 0.36f,
+    val glassTintArgb: Int = 0xFFE8DCFF.toInt(),
+    val glassReflectionIntensity: Float = 0.55f,
+    val edgeHighlightIntensity: Float = 0.85f,
     val photoBrightness: Float = 1.0f,
-    val distanceFading: Float = 0.72f,
+    val distanceFading: Float = 0.74f,
     val depthOfFieldEnabled: Boolean = true,
 
     // Interface
     val showBranding: Boolean = true,
-    val showSignature: Boolean = false,
+    val showSignature: Boolean = true,
     val creatorSignature: String = "Memories without boundaries",
     val showSearchIcon: Boolean = true,
     val showAlbumLabel: Boolean = true,
     val showMediaCount: Boolean = true,
-    val showGestureHints: Boolean = true,
+    val showGestureHints: Boolean = false,
     val autoHideInterface: Boolean = false,
-    val iconOpacity: Float = 0.86f,
+    val iconOpacity: Float = 0.88f,
     val typographyStyle: TypographyStyle = TypographyStyle.ARCHITECTURAL,
     val hapticFeedback: Boolean = true,
 
@@ -368,9 +368,14 @@ object BuiltInVoidThemes {
         settings = VoidSettings(
             backgroundColorArgb = 0xFF030305.toInt(),
             amoledBlack = false,
-            ambientGlowColorArgb = 0xFFB8C4DC.toInt(),
-            ambientGlowIntensity = 0.11f,
+            ambientGlowColorArgb = 0xFF9EA8D8.toInt(),
+            ambientGlowIntensity = 0.16f,
+            atmosphericDiffusion = 0.56f,
             frameMaterial = FrameMaterial.SPATIAL_GLASS,
+            glassTintArgb = 0xFFE8DCFF.toInt(),
+            glassReflectionIntensity = 0.55f,
+            edgeHighlightIntensity = 0.85f,
+            photoRotationScale = 0.72f,
             activeThemeId = "absolute_void",
             activeThemeName = "Absolute Void — Spatial Glass"
         )

@@ -19,7 +19,7 @@
     <string name="cd_more_options">More options</string>
     <string name="cd_play_pause">Play or pause</string>
     <string name="search_hint">Search filename, album, date…</string>
-    <string name="album_all">All memories</string>
+    <string name="album_all">All Memories</string>
     <string name="album_favorites">Favorites</string>
     <string name="album_videos">Videos</string>
     <string name="memory_singular">%1$d memory</string>

@@ -43,7 +43,7 @@ data class VoidUiState(
     val allItems: List<SpatialMediaItem> = emptyList(),
     val visibleAlbumItems: List<SpatialMediaItem> = emptyList(),
     val albums: List<AlbumUniverse> = emptyList(),
-    val activeAlbum: AlbumUniverse = AlbumUniverse(VoidSettings.ALBUM_ALL_ID, "All memories", 0, isVirtual = true),
+    val activeAlbum: AlbumUniverse = AlbumUniverse(VoidSettings.ALBUM_ALL_ID, "All Memories", 0, isVirtual = true),
     val folderSources: List<FolderSource> = emptyList(),
     val customThemes: List<VoidThemePreset> = emptyList(),
     val focusedItem: SpatialMediaItem? = null,
@@ -624,7 +624,7 @@ class VoidViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun buildAlbumList(items: List<SpatialMediaItem>): List<AlbumUniverse> {
-        val all = AlbumUniverse(VoidSettings.ALBUM_ALL_ID, "All memories", items.size, isVirtual = true)
+        val all = AlbumUniverse(VoidSettings.ALBUM_ALL_ID, "All Memories", items.size, isVirtual = true)
         val favCount = items.count { it.isFavorite }
         val vidCount = items.count { it.mediaType == MediaType.VIDEO }
 
