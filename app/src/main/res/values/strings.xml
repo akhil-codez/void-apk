@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">VOID</string>
+    <string name="brand_wordmark">VOID</string>
+    <string name="brand_signature">Memories without boundaries</string>
+    <string name="empty_state_title">Your universe is waiting.</string>
+    <string name="empty_state_subtitle">Choose a media source to begin.</string>
+    <string name="action_authorize_folder">Authorize Folder</string>
+    <string name="action_select_memories">Select Memories</string>
+    <string name="action_recenter">Recenter</string>
+    <string name="cd_search">Search memories</string>
+    <string name="cd_settings">Customize void</string>
+    <string name="cd_recenter">Recenter camera</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_info">Media information</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="search_hint">Search filename, album, date…</string>
+    <string name="album_all">All memories</string>
+    <string name="album_favorites">Favorites</string>
+    <string name="album_videos">Videos</string>
+    <string name="memory_singular">%1$d memory</string>
+    <string name="memory_plural">%1$d memories</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "VOID",
+  "description": "An infinite 3D spatial gallery universe for local photographs and videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

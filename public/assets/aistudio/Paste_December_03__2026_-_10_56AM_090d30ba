@@ -1,0 +1,1681 @@
+# VOID
+### Memories without boundaries.
+## Complete Android Application Development & UI Design Specification
+
+---
+
+# 1. Project vision
+
+Build a premium, native Android gallery application named **VOID**.
+
+VOID is not a conventional gallery application. It is an immersive, interactive, three-dimensional universe in which the user's personal photographs and videos float freely inside an infinite, dimensionless environment.
+
+The application should transform ordinary photo browsing into an emotionally engaging spatial experience.
+
+Imagine looking through a window into an endless dark dimension filled with personal memories suspended at different distances. Some photographs are close to the viewer, while others disappear gradually into the distant darkness.
+
+Every swipe, gesture and device movement should reinforce the illusion that these photographs physically exist inside a three-dimensional space.
+
+The application must feel like a combination of:
+
+- Spatial computing.
+- Cinematic photography.
+- Dreamy digital environments.
+- Zero-gravity motion.
+- Premium optical glass.
+- Interactive digital art.
+- Minimalist industrial design.
+
+The UI is the primary selling point of this application.
+
+**Do not create a traditional gallery application and decorate it with visual effects. Build an entirely new gallery experience around the concept of an infinite void.**
+
+---
+
+# 2. Non-negotiable product principles
+
+- Native Android application.
+- Single-page application architecture.
+- Entirely theme-based interface.
+- Genuine spatial parallax.
+- Photographs suspended at different three-dimensional depths.
+- Free multidirectional navigation.
+- Extensive live customization.
+- Minimal visible interface elements.
+- Completely functional local gallery.
+- Offline-first operation.
+- No mandatory account.
+- No advertisements.
+- No subscriptions.
+- No unnecessary backend.
+- No conventional bottom navigation bar.
+- No generic dashboard.
+- No traditional gallery grid as the default experience.
+- No unnecessary decorative components.
+- No WebView-based implementation.
+
+All interactions must happen within one continuous visual environment.
+
+Settings, search, album selection, media information and photo viewing should appear as overlays or transformations of the same environment rather than separate application pages.
+
+Native Android permission dialogs and system activities are acceptable when required.
+
+---
+
+# 3. Core visual concept — The Infinite Void
+
+The entire application exists inside an endless virtual space.
+
+There must be:
+
+- No visible floor.
+- No walls.
+- No ceiling.
+- No horizon.
+- No visible boundaries.
+- No conventional content containers.
+- No visible grid lines.
+- No obvious background image.
+
+The environment should feel dimensionless.
+
+Photographs float inside this space at varying X, Y and Z coordinates.
+
+The phone screen acts as a window into this environment.
+
+The user does not scroll through a gallery. The user travels through their memories.
+
+The spatial environment should feel calm, mysterious, sophisticated and visually immersive.
+
+Avoid making the application resemble a space-themed game, futuristic spaceship interface or science-fiction dashboard.
+
+The void itself is the design.
+
+---
+
+# 4. Primary screen composition
+
+Create a full-screen, edge-to-edge immersive interface.
+
+The spatial photograph environment should occupy almost the entire display.
+
+## Top-left corner
+
+A minimal search icon.
+
+- Thin, refined stroke.
+- No permanent button container.
+- Theme-adaptive color.
+- Subtle press feedback.
+- Accessible invisible touch target.
+
+## Top-center
+
+Minimal VOID branding.
+
+Display:
+
+VOID
+
+Use sophisticated uppercase typography with generous letter spacing.
+
+Optionally include a small, subtle orbital or dimensional symbol.
+
+An optional creator signature can appear beneath the wordmark, configurable through settings.
+
+The branding must not dominate the photographs.
+
+Allow users to hide branding completely.
+
+## Top-right corner
+
+A minimal customization/settings icon.
+
+Use a refined sliders icon or a custom minimal symbol.
+
+The icon should visually belong to the environment rather than look like a standard Android settings button.
+
+## Central environment
+
+The main spatial photo universe.
+
+This is the dominant visual component and should occupy approximately 85–95% of the available screen area, extending behind the minimal controls where appropriate.
+
+## Bottom region
+
+A discreet floating album selector and optional navigation indicator.
+
+Example:
+
+Camera · 1,248 memories
+
+The text should be small, elegant and minimally intrusive.
+
+A recenter control should appear only when useful.
+
+Do not add a permanent navigation bar.
+
+All interface controls should optionally fade away during exploration and reappear when the user taps an empty region.
+
+---
+
+# 5. The spatial photograph universe
+
+Implement a genuine three-dimensional spatial environment.
+
+Every media item should have a persistent spatial representation.
+
+Each photograph should contain properties such as:
+
+- Stable media identifier.
+- Media URI.
+- World-space X position.
+- World-space Y position.
+- World-space Z position.
+- Width.
+- Height.
+- Original aspect ratio.
+- Orientation.
+- Rotation.
+- Depth layer.
+- Thumbnail texture.
+- Dominant color.
+- Album membership.
+- Capture date.
+- Favorite status.
+
+Use a perspective camera to project photographs from world space into screen space.
+
+The photographs must behave as physical planes suspended inside the environment.
+
+Do not simply animate a collection of flat UI cards using arbitrary offsets.
+
+## Spatial depth layers
+
+Create a continuous depth distribution rather than a rigid set of layers.
+
+### Foreground photographs
+
+- Large projected size.
+- High-resolution artwork.
+- Strong visual clarity.
+- Full or nearly full brightness.
+- Pronounced parallax.
+- Subtle optical edge highlights.
+- Strong sense of proximity.
+
+### Middle-distance photographs
+
+- Medium projected size.
+- Slightly reduced brightness.
+- Moderate parallax.
+- Subtle perspective variation.
+- Clear and recognizable imagery.
+
+### Distant photographs
+
+- Small projected size.
+- Reduced brightness.
+- Gentle parallax.
+- Optional subtle atmospheric diffusion.
+- Gradual disappearance into darkness.
+
+The transition between depths must be continuous.
+
+Do not use abrupt size or opacity changes between layers.
+
+---
+
+# 6. Intelligent spatial arrangement engine
+
+The photograph placement system must appear organic while remaining carefully composed.
+
+Avoid a uniform grid.
+
+Avoid uncontrolled random scattering.
+
+The arrangement should resemble a professionally art-directed composition of photographs suspended in space.
+
+## Placement requirements
+
+- Preserve original photograph aspect ratios.
+- Support portrait, landscape, square and panoramic media.
+- Distribute photographs across all three spatial dimensions.
+- Maintain intentional negative space.
+- Prevent excessive foreground overlap.
+- Ensure photographs remain discoverable.
+- Avoid placing important photographs entirely behind other photographs.
+- Avoid extreme rotation angles.
+- Allow partial clipping at the screen edges.
+- Maintain a balanced distribution of visual weight.
+
+Use deterministic, seeded placement so photographs retain recognizable positions between sessions.
+
+Implement collision-aware placement and spatial separation.
+
+Use spatial partitioning to efficiently identify nearby media.
+
+New photographs should enter the environment naturally without unnecessarily rearranging the entire existing universe.
+
+Deleted photographs should disappear gracefully while preserving the positions of other media.
+
+## Organization modes
+
+Support:
+
+- Chronological spatial arrangement.
+- Album-based spatial clusters.
+- Color-based arrangement.
+- Curated random arrangement.
+- Favorites-focused arrangement.
+
+Chronological organization should be the practical default.
+
+Even when organized by date, the interface must never resemble a conventional calendar or gallery grid.
+
+Dates and collection labels should remain optional.
+
+---
+
+# 7. Genuine spatial parallax
+
+Spatial parallax is the defining interaction of VOID.
+
+It must feel physically convincing.
+
+## Touch-based parallax
+
+When the user drags across the screen, move the virtual camera through the environment.
+
+Photographs closer to the camera should move more dramatically across the screen.
+
+Distant photographs should move more slowly.
+
+The movement must result from perspective projection and camera translation rather than disconnected animations.
+
+Maintain:
+
+- Consistent depth relationships.
+- Correct perspective.
+- Natural foreshortening.
+- Accurate depth ordering.
+- Smooth transitions.
+- Responsive gesture tracking.
+
+The user should feel that the entire photograph universe exists beyond the display.
+
+## Gyroscopic parallax
+
+Use Android motion sensors to introduce subtle device-orientation-based camera movement.
+
+When the user tilts the phone:
+
+- Nearby photographs shift more noticeably.
+- Distant photographs shift less.
+- Glass reflections respond subtly.
+- Perspective changes naturally.
+- Background illumination moves gently.
+
+Use the rotation-vector sensor where available.
+
+Implement sensor smoothing, calibration and drift correction.
+
+Avoid directly applying raw gyroscope readings to the camera.
+
+Keep device tilt as a bounded visual offset rather than allowing uncontrolled navigation.
+
+Provide a recenter function.
+
+Allow users to disable gyroscopic movement completely.
+
+## Motion safety
+
+Even at maximum parallax intensity, maintain a controlled and comfortable experience.
+
+Avoid aggressive rotation, disorientation, motion sickness and unstable camera movement.
+
+Support a reduced-motion accessibility mode.
+
+---
+
+# 8. Camera and navigation system
+
+Create a sophisticated virtual camera controller.
+
+The camera should support:
+
+- Horizontal movement.
+- Vertical movement.
+- Forward movement.
+- Backward movement.
+- Subtle orientation changes.
+- Smooth target focusing.
+- Inertial movement.
+- Velocity-aware deceleration.
+
+## Drag gesture
+
+Dragging in any direction moves the camera across the environment.
+
+The camera should follow the user's finger immediately.
+
+When the user releases their finger, movement should decelerate naturally.
+
+Do not introduce exaggerated momentum.
+
+## Pinch-out gesture
+
+Moving two fingers apart should move the camera deeper into the void.
+
+Photographs should approach the viewer naturally.
+
+New photographs should emerge from the distant environment.
+
+This must feel like travelling forward rather than simply enlarging the entire interface.
+
+## Pinch-in gesture
+
+Moving two fingers together should move the camera backward.
+
+Reveal a wider portion of the collection.
+
+At greater distances, the user should be able to see a broad spatial overview.
+
+## Fling gesture
+
+Allow controlled inertial exploration.
+
+Prevent excessive velocity and accidental loss of orientation.
+
+## Recenter
+
+Provide a minimal recenter control that smoothly returns the camera to a meaningful home position.
+
+Never teleport the camera abruptly unless reduced-motion settings require it.
+
+## Navigation persistence
+
+Remember:
+
+- Last active album.
+- Camera position.
+- Camera zoom.
+- Selected photograph.
+- Current theme.
+- User customization.
+
+When reopening the application, restore the previous environment where appropriate.
+
+---
+
+# 9. Zero-gravity photograph movement
+
+Photographs should optionally exhibit extremely subtle ambient floating.
+
+This movement should communicate weightlessness.
+
+Implement slow, controlled variations in:
+
+- Vertical position.
+- Horizontal position.
+- Depth.
+- Orientation.
+
+Use deterministic, phase-offset motion.
+
+Each photograph should move independently without looking chaotic.
+
+Avoid synchronized bobbing.
+
+Avoid obvious repeating animation loops.
+
+Avoid spinning photographs.
+
+Ambient movement should remain small enough that photographs retain stable touch targets and recognizable positions.
+
+When the user interacts with a photograph, stabilize its movement.
+
+When the application is idle, reduce animation frequency where practical.
+
+Pause unnecessary motion when the application is backgrounded.
+
+Ambient floating should be configurable and disabled automatically in reduced-motion mode.
+
+---
+
+# 10. Photograph materials and frames
+
+The photographs themselves are the main visual content.
+
+Do not surround every photograph with oversized UI cards, metadata or decorative containers.
+
+Provide multiple frame materials.
+
+## Material 01 — Spatial Glass
+
+The primary premium visual material.
+
+Each photograph appears embedded inside a thin optical glass plane.
+
+Characteristics:
+
+- Extremely thin glass perimeter.
+- Subtle directional reflections.
+- Soft edge highlights.
+- Minimal visible thickness.
+- Refined corner curvature.
+- Theme-adaptive glass tint.
+- Gentle specular response to device movement.
+- Correct occlusion between photographs.
+
+The photograph itself must remain fully opaque and sharp.
+
+Never allow background photographs to bleed through the image content.
+
+Avoid thick frosted-glass borders.
+
+Avoid excessive white outlines.
+
+The glass should enhance the photograph without competing with it.
+
+## Material 02 — Frameless
+
+Photographs float without any visible frame.
+
+- Original image proportions.
+- Minimal corner radius.
+- No visible border.
+- No unnecessary shadow.
+- Pure photographic presentation.
+
+## Material 03 — Photographic Print
+
+A physical photographic-print appearance.
+
+- Thin matte border.
+- Subtle paper texture.
+- Gentle physical depth.
+- Restrained warm or neutral tones.
+
+## Material 04 — Analog Film
+
+Optional cinematic film presentation.
+
+- Minimal film-strip details.
+- Subtle analog texture.
+- Restrained nostalgic appearance.
+
+Do not apply these materials destructively to the original photographs.
+
+All frame styling must be purely visual and reversible.
+
+---
+
+# 11. Cinematic environment rendering
+
+The environment should feel like an infinite darkness with subtle optical depth.
+
+## Default background
+
+Use a near-black foundation:
+
+#030305
+
+Support true AMOLED black as an alternative.
+
+The default environment should contain no visible stars, planets, clouds, landscapes or scenery.
+
+## Ambient illumination
+
+Introduce extremely subtle environmental lighting.
+
+Lighting may be derived from nearby photographs or the currently focused photograph.
+
+The glow should feel like diffused light suspended inside darkness.
+
+Avoid obvious colored circles.
+
+Avoid generic multicolor gradients.
+
+Avoid excessively bright backgrounds.
+
+## Depth fog
+
+Implement subtle distance-based atmospheric attenuation.
+
+Photographs should gradually become less prominent as their distance increases.
+
+Use smooth depth-dependent brightness and contrast adjustments.
+
+The effect should create the illusion of an endless environment.
+
+Do not aggressively blur photographs that the user may want to select.
+
+## Optical depth of field
+
+Optional cinematic depth-of-field effects.
+
+- Focused photographs remain perfectly sharp.
+- Distant photographs may become subtly softened.
+- Surrounding photographs can gently defocus when a memory is selected.
+
+Use efficient rendering techniques and provide a performance-friendly fallback.
+
+## Lighting consistency
+
+All glass surfaces, photograph edges, floating controls and overlays should respond coherently to the same environmental lighting system.
+
+---
+
+# 12. Signature interaction — Entering a memory
+
+Opening a photograph must be an extraordinary visual transition.
+
+Do not open a conventional photo-viewer page.
+
+Instead, transform the existing spatial environment.
+
+## Stage 1 — Selection
+
+When the user taps a photograph:
+
+- Identify the correct visible photograph using depth-aware hit testing.
+- Stabilize its ambient movement.
+- Apply a subtle focus response.
+- Begin the camera transition.
+
+## Stage 2 — Spatial approach
+
+The camera smoothly approaches the selected photograph.
+
+The photograph moves toward the center of the display through natural perspective.
+
+Its orientation gradually aligns with the viewer.
+
+Surrounding photographs recede into the darkness.
+
+Avoid abruptly replacing the thumbnail with a separate viewer.
+
+## Stage 3 — Immersive focus
+
+The selected photograph becomes the dominant visual element.
+
+Load a higher-resolution version of the image.
+
+Preserve the original aspect ratio.
+
+Transition smoothly from the thumbnail texture to the high-resolution texture.
+
+Allow full-screen viewing without unnecessary controls.
+
+## Stage 4 — Contextual controls
+
+Reveal minimal controls when the user taps the photograph.
+
+Include:
+
+- Favorite.
+- Share.
+- Edit.
+- Delete.
+- Information.
+- More options.
+
+Controls should appear as lightweight floating elements.
+
+Avoid a heavy toolbar.
+
+## Stage 5 — Returning to the void
+
+When the user dismisses the photograph:
+
+- Reverse the spatial transition.
+- Restore the previous camera position.
+- Return the photograph to its original world-space position.
+- Restore surrounding photographs.
+- Resume ambient movement.
+
+The user must never lose their previous location in the environment.
+
+The entire interaction should feel continuous.
+
+---
+
+# 13. Focused photograph interaction
+
+While a photograph is focused, support:
+
+- Pinch-to-zoom.
+- Double-tap zoom.
+- Panning within the image.
+- Swipe to adjacent photographs.
+- Tap to show or hide controls.
+- Swipe down or Android back to return to the void.
+- Sharing.
+- Favoriting.
+- Metadata inspection.
+- Editing through supported local or native tools.
+
+Distinguish between spatial exploration gestures and focused-image gestures.
+
+Do not allow a pinch gesture inside the focused image to accidentally move the spatial camera.
+
+Preserve full image quality.
+
+Use tiled or subsampled decoding for extremely large photographs when necessary.
+
+---
+
+# 14. Video integration
+
+Videos should exist naturally alongside photographs inside the same environment.
+
+Display video thumbnails as floating spatial planes.
+
+Add a minimal play indicator and duration label.
+
+These indicators should be discreet and theme-aware.
+
+When a video is selected:
+
+- Perform the same spatial focus transition.
+- Load the video using Android Media3.
+- Display minimal playback controls.
+- Support seeking.
+- Support play and pause.
+- Support appropriate orientation handling.
+- Preserve original aspect ratio.
+
+Do not automatically play every visible video.
+
+Avoid unnecessary video decoding while exploring the void.
+
+Only the focused video should actively play by default.
+
+Returning to the environment should release unnecessary playback resources.
+
+---
+
+# 15. Albums as independent universes
+
+Every album should represent a separate spatial universe.
+
+Do not create a traditional album-folder page.
+
+Provide a minimal floating album selector.
+
+Example collections:
+
+- All memories.
+- Camera.
+- Screenshots.
+- Downloads.
+- Favorites.
+- Videos.
+- User-selected folders.
+
+When the user switches albums:
+
+1. The current universe gradually recedes.
+2. The environment darkens subtly.
+3. The new collection emerges from the distance.
+4. The camera settles into the new universe.
+5. The album label updates.
+
+Use a restrained cinematic transition.
+
+Remember camera positions independently for different albums where appropriate.
+
+Support multiple selected folders.
+
+The user should be able to restrict the gallery to selected media sources.
+
+---
+
+# 16. Spatial search
+
+Search must be integrated into the same visual environment.
+
+When the search icon is tapped, reveal a minimal floating search field.
+
+Support local searching by:
+
+- Filename.
+- Album.
+- Folder.
+- Date.
+- Media type.
+- Favorite status.
+
+Do not require internet-based AI recognition.
+
+Matching photographs should become prominent.
+
+Nonmatching photographs should gradually recede or dim.
+
+Allow the user to select a search result and smoothly travel toward its spatial position.
+
+For large result sets, provide an optional compact result overlay.
+
+Closing search should restore the previous spatial environment.
+
+The search experience should remain functional and efficient even with thousands of photographs.
+
+---
+
+# 17. Large collection navigation
+
+The spatial concept must remain practical for large photo libraries.
+
+Do not attempt to display every photograph simultaneously.
+
+Use:
+
+- Spatial indexing.
+- Frustum culling.
+- Distance-based visibility.
+- Level-of-detail rendering.
+- Lazy texture loading.
+- Media pagination.
+- Thumbnail caching.
+- Camera-relative world coordinates where necessary.
+
+The universe should appear continuous even when only a small portion is actively rendered.
+
+## Spatial overview
+
+When the camera moves far enough backward, reveal organized clusters of photographs.
+
+Clusters may represent:
+
+- Months.
+- Years.
+- Albums.
+- Events based on local date grouping.
+
+Selecting a cluster should move the camera toward that collection.
+
+## Quick navigation
+
+Provide a minimal date or album navigator through an overlay.
+
+Users must be able to find a photograph from several years ago without manually travelling through thousands of images.
+
+An optional compact browsing mode may be included for accessibility and practical navigation, but it must not replace the spatial void as the primary experience.
+
+---
+
+# 18. Extensive customization system
+
+Customization is a defining feature of VOID.
+
+Users should be able to create their own personal universe.
+
+All customization should happen through a floating settings overlay with a live spatial preview.
+
+Changes should apply immediately where practical.
+
+Do not force users to restart the application to apply visual settings.
+
+## Environment customization
+
+Allow users to customize:
+
+- Background color.
+- AMOLED black mode.
+- Ambient glow color.
+- Ambient glow intensity.
+- Atmospheric diffusion.
+- Vignette intensity.
+- Depth fog.
+- Background lighting.
+- Dynamic photograph-derived colors.
+
+## Spatial customization
+
+Allow users to customize:
+
+- Spatial depth.
+- Photograph density.
+- Photograph size.
+- Photograph spacing.
+- Depth distribution.
+- Maximum visible photographs.
+- Perspective strength.
+- Camera field of view.
+- Photograph rotation.
+- Spatial arrangement mode.
+
+## Motion customization
+
+Allow users to customize:
+
+- Touch parallax intensity.
+- Gyroscopic parallax intensity.
+- Camera movement speed.
+- Camera inertia.
+- Zoom sensitivity.
+- Ambient floating intensity.
+- Ambient floating speed.
+- Transition duration.
+- Motion smoothing.
+- Reduced-motion mode.
+
+## Photograph customization
+
+Allow users to customize:
+
+- Frame material.
+- Frame thickness.
+- Corner radius.
+- Glass tint.
+- Glass reflection intensity.
+- Edge highlight intensity.
+- Photograph brightness.
+- Distance-based fading.
+- Optional depth of field.
+
+## Interface customization
+
+Allow users to customize:
+
+- Branding visibility.
+- Creator signature visibility.
+- Search icon visibility.
+- Album label visibility.
+- Media count visibility.
+- Gesture hint visibility.
+- Interface auto-hide.
+- Icon opacity.
+- Typography.
+- Haptic feedback.
+
+Always preserve an accessible way to reopen settings even when interface controls are hidden.
+
+## Theme management
+
+Support:
+
+- Save custom theme.
+- Rename theme.
+- Duplicate theme.
+- Delete custom theme.
+- Reset to default.
+- Export theme configuration.
+- Import theme configuration.
+
+Store all preferences locally.
+
+Theme files must not contain private photographs or media paths unless explicitly required and authorized.
+
+---
+
+# 19. Default signature theme
+
+Create a carefully designed default theme named **Absolute Void — Spatial Glass**.
+
+Use the following initial design values:
+
+- Background: #030305.
+- Spatial depth: 100%.
+- Photograph density: 100%.
+- Parallax intensity: 100%.
+- Atmospheric glow: 11%.
+- Photograph material: Spatial Glass.
+- Gyroscopic perspective: Enabled.
+- Ambient floating: Enabled.
+- Ambient movement: Slow and subtle.
+- Interface visibility: Minimal.
+- Photograph rotation: Restrained.
+- Glass reflections: Subtle.
+- Branding: Minimal uppercase wordmark.
+- Navigation: Free spatial movement.
+
+The maximum slider values must map to safe, visually controlled ranges.
+
+Maximum photograph density must not mean uncontrolled overlap or unlimited GPU resource consumption.
+
+Maximum parallax must remain comfortable and responsive.
+
+These values establish the artistic direction, not literal unbounded rendering parameters.
+
+---
+
+# 20. Additional built-in themes
+
+Every theme must preserve the same spatial architecture.
+
+## Absolute Void
+
+- Near-black environment.
+- Minimal illumination.
+- High photographic contrast.
+- Pure spatial experience.
+
+## Dream Void
+
+- Deep black-purple environment.
+- Extremely subtle lavender diffusion.
+- Dreamy optical glass.
+- Gentle ambient motion.
+
+## Midnight Void
+
+- Deep navy environment.
+- Restrained blue illumination.
+- Cinematic photographic presentation.
+
+## White Void
+
+- Infinite luminous white environment.
+- Soft gray depth attenuation.
+- Minimal optical shadows.
+- Clean photographic presentation.
+
+## Nostalgic Void
+
+- Dark warm-neutral environment.
+- Photographic-print materials.
+- Subtle analog texture.
+- Calm nostalgic movement.
+
+## Pure AMOLED
+
+- True black background.
+- No unnecessary illumination.
+- Frameless photographs.
+- Maximum visual simplicity.
+
+Do not implement themes as entirely different layouts.
+
+Themes should modify the visual material, atmosphere and motion of the same underlying universe.
+
+---
+
+# 21. Settings overlay design
+
+The settings interface must feel like part of the void.
+
+Do not open a generic Android settings screen.
+
+Use a refined floating panel or bottom overlay.
+
+Characteristics:
+
+- Smoked optical glass.
+- High readability.
+- Subtle edge highlights.
+- Minimal typography.
+- Carefully spaced controls.
+- Smooth expansion and collapse.
+- Theme-adaptive surfaces.
+
+Include a live preview area.
+
+Organize settings into collapsible sections:
+
+- Universe.
+- Spatial arrangement.
+- Motion.
+- Photograph materials.
+- Interface.
+- Media sources.
+- Performance.
+- Themes.
+
+Keep advanced settings collapsed by default.
+
+Use refined sliders, switches and segmented controls.
+
+Avoid creating an overcrowded customization dashboard.
+
+The user should be able to customize the environment while still seeing the universe behind the settings overlay.
+
+---
+
+# 22. Typography and iconography
+
+Use sophisticated, minimal typography.
+
+The photographs must always remain more visually prominent than text.
+
+## Typography
+
+- Lightweight or regular branding.
+- Generous wordmark letter spacing.
+- Restrained metadata.
+- Clear settings typography.
+- Consistent font hierarchy.
+- Accessible text contrast.
+- Graceful handling of long filenames.
+
+Use a modern sans-serif typeface.
+
+Avoid excessive bold text.
+
+Avoid large headings inside the main environment.
+
+## Iconography
+
+Use a consistent thin-stroke icon family.
+
+Icons should feel:
+
+- Precise.
+- Minimal.
+- Elegant.
+- Lightweight.
+- Timeless.
+
+Maintain accessible touch targets of approximately 48 dp even when the visible icon is smaller.
+
+Do not place every icon inside a visible rounded container.
+
+---
+
+# 23. Premium animation system
+
+Motion is fundamental to the application.
+
+Every animation should communicate spatial continuity.
+
+## Camera movement
+
+- Immediate touch response.
+- Smooth inertial deceleration.
+- Stable perspective.
+- No sudden jumps.
+- No excessive bouncing.
+
+## Photograph focus
+
+- Smooth camera approach.
+- Gradual orientation alignment.
+- Seamless texture-quality transition.
+- Natural environmental fading.
+
+## Album transitions
+
+- Controlled recession.
+- Smooth environmental changes.
+- Gradual emergence of the new universe.
+
+## Overlay transitions
+
+- Gentle opacity changes.
+- Subtle translation.
+- Refined spring motion.
+- Consistent visual continuity.
+
+Use frame-rate-independent animation calculations.
+
+Respect Android animation preferences and reduced-motion settings.
+
+Do not use long animations that delay ordinary gallery operations.
+
+Prioritize responsiveness over decorative motion.
+
+---
+
+# 24. Media discovery and local storage
+
+Implement real local media access.
+
+Use Android MediaStore to discover supported photographs and videos.
+
+Support the Storage Access Framework for user-selected folders.
+
+Allow users to:
+
+- Browse all authorized local media.
+- Select individual folders.
+- Select multiple folders.
+- Include or exclude albums.
+- Refresh the collection.
+- Restore persistent folder permissions where supported.
+
+Handle Android version-specific media permissions correctly.
+
+Support limited photo access on newer Android versions.
+
+Do not request unnecessary broad storage permissions.
+
+Handle denied permissions gracefully.
+
+Provide an elegant empty state within the void.
+
+Example:
+
+Your universe is waiting.
+
+Choose a media source to begin.
+
+Use a minimal themed action for folder selection or permission authorization.
+
+---
+
+# 25. Essential gallery functionality
+
+Despite its artistic interface, VOID must remain a reliable gallery application.
+
+Implement:
+
+- Photograph viewing.
+- Video playback.
+- Album browsing.
+- Folder selection.
+- Search.
+- Favorites.
+- Sharing.
+- Deletion.
+- Media information.
+- Sorting.
+- Multi-selection.
+- Basic editing integration.
+- Collection refreshing.
+
+## Multi-selection
+
+Long-press a photograph to activate selection mode.
+
+Selected photographs should receive a subtle optical outline or indicator.
+
+Provide contextual actions through a floating overlay.
+
+Avoid replacing the environment with a conventional selection page.
+
+## Deletion
+
+Use appropriate Android media deletion APIs and required system confirmations.
+
+Never delete media without explicit user authorization.
+
+## Media information
+
+Display available metadata:
+
+- Filename.
+- Date.
+- Dimensions.
+- File size.
+- Format.
+- Duration for videos.
+- Folder or album.
+- Available EXIF information.
+
+Use a floating information panel.
+
+Do not invent missing metadata.
+
+---
+
+# 26. Recommended technical architecture
+
+Build using native Android technologies.
+
+## Language
+
+Kotlin.
+
+## Interface
+
+Jetpack Compose for:
+
+- Branding.
+- Controls.
+- Settings.
+- Search.
+- Contextual overlays.
+- Accessibility.
+- Permission states.
+
+## Spatial rendering
+
+Use a genuine GPU-accelerated renderer.
+
+Recommended approach:
+
+OpenGL ES 3.x with a dedicated spatial rendering engine.
+
+Filament is an acceptable alternative if it provides a more maintainable implementation with suitable texture management and device compatibility.
+
+Evaluate the rendering architecture before implementation.
+
+Do not use multiple rendering engines unnecessarily.
+
+## Rendering surface
+
+Integrate the spatial renderer with the Compose interface through an appropriate Android rendering surface.
+
+Handle lifecycle, surface recreation and configuration changes correctly.
+
+## Spatial renderer responsibilities
+
+- Perspective projection.
+- Camera transformations.
+- Photograph plane rendering.
+- Depth testing.
+- Occlusion.
+- Texture management.
+- Lighting.
+- Frame materials.
+- Distance attenuation.
+- Hit testing.
+- Animation.
+- Visibility culling.
+
+Use opaque rendering for photograph content.
+
+Render transparent glass effects with appropriate blending and depth handling.
+
+Do not rely solely on drawing order to simulate three-dimensional depth.
+
+## Supporting technologies
+
+- MediaStore for local media discovery.
+- Storage Access Framework for selected folders.
+- Coil or an appropriate native decoding pipeline for thumbnails.
+- Media3 for video playback.
+- ExifInterface for photograph metadata.
+- Room for local media indexing and persistent spatial metadata.
+- DataStore for customization and preferences.
+- SensorManager for device orientation.
+- Kotlin Coroutines and Flow for asynchronous state.
+
+Use a maintainable modular architecture.
+
+Keep rendering, media discovery, customization and application state separated.
+
+---
+
+# 27. Spatial rendering mathematics
+
+Implement a proper world-space camera system.
+
+Every photograph should be represented by a textured plane in three-dimensional space.
+
+Calculate projected positions using:
+
+- Model transformations.
+- View transformations.
+- Perspective projection.
+- Camera-relative depth.
+
+The apparent size and motion of photographs should emerge naturally from their distance to the camera.
+
+Do not hardcode individual parallax offsets as the primary spatial system.
+
+Use a depth buffer for correct occlusion.
+
+Implement ray-based or equivalent accurate hit testing to identify the nearest visible photograph under a touch coordinate.
+
+Support correct hit testing during camera movement and ambient floating.
+
+Prevent interaction with photographs that are fully hidden behind foreground objects.
+
+---
+
+# 28. Performance and memory optimization
+
+The visual experience must remain smooth on real Android devices.
+
+Target stable 60 FPS on reasonably capable devices.
+
+Support higher refresh rates where practical.
+
+Do not claim performance targets are achieved without measurement.
+
+## Texture management
+
+Implement:
+
+- Thumbnail resolution tiers.
+- GPU texture caching.
+- Memory-aware texture eviction.
+- Asynchronous image decoding.
+- Background prefetching.
+- Visible-region prioritization.
+- High-resolution loading only when needed.
+- Texture reuse where appropriate.
+
+Never load thousands of full-resolution photographs into memory.
+
+## Rendering optimization
+
+Implement:
+
+- Frustum culling.
+- Distance culling.
+- Level-of-detail selection.
+- Spatial indexing.
+- Efficient draw batching.
+- Reduced overdraw.
+- Cached rendering resources.
+- Adaptive photograph visibility limits.
+
+Avoid expensive full-screen blur passes when simpler effects provide equivalent visual quality.
+
+## Adaptive quality
+
+Provide:
+
+- Automatic quality.
+- Battery saver.
+- Balanced.
+- High quality.
+- Maximum quality.
+
+Adjust:
+
+- Visible photograph count.
+- Texture resolution.
+- Reflection complexity.
+- Atmospheric effects.
+- Depth-of-field quality.
+- Ambient animation frequency.
+
+Preserve the overall aesthetic even on lower-performance devices.
+
+## Battery management
+
+- Pause rendering when backgrounded.
+- Suspend unnecessary sensor listeners.
+- Reduce idle rendering frequency.
+- Avoid unnecessary continuous decoding.
+- Release unused video resources.
+- Stop ambient animation when appropriate.
+
+---
+
+# 29. Accessibility and usability
+
+The artistic design must not make ordinary gallery operations difficult.
+
+Implement:
+
+- Reduced-motion mode.
+- Optional gyroscope disabling.
+- Adjustable parallax.
+- Accessible touch targets.
+- Sufficient text contrast.
+- Screen-reader descriptions.
+- Accessible media selection.
+- Predictable Android back behavior.
+- Alternative compact navigation.
+- Clear permission and error states.
+
+For photographs rendered directly through a GPU surface, provide appropriate accessible semantics or an accessible alternative media browser.
+
+Avoid relying exclusively on gestures for essential operations.
+
+Every essential gesture should have a discoverable alternative where practical.
+
+---
+
+# 30. Privacy and offline operation
+
+VOID should be a private local gallery.
+
+- No mandatory internet access.
+- No cloud uploads.
+- No external photograph processing.
+- No advertising SDKs.
+- No unnecessary analytics.
+- No account requirement.
+- No remote media indexing.
+
+All photograph processing, color extraction, spatial organization and customization should occur locally.
+
+Do not expose private media paths or metadata unnecessarily.
+
+Avoid adding internet permissions unless a clearly justified optional feature requires them.
+
+---
+
+# 31. Strict anti-generic UI rules
+
+The application must not resemble an ordinary AI-generated interface.
+
+Strictly avoid:
+
+- Generic purple-blue dashboard gradients.
+- Conventional photo grids as the home screen.
+- Oversized headings.
+- Large rounded information cards.
+- Permanent bottom navigation.
+- Excessive pill-shaped containers.
+- Unnecessary badges.
+- Random decorative icons.
+- Excessive neon.
+- Thick glass borders.
+- Artificial lens flares.
+- Decorative planets.
+- Star fields.
+- Gaming-style HUD elements.
+- Excessive blur.
+- Uncontrolled photo overlap.
+- Chaotic animations.
+- Unnecessary explanatory text.
+
+The interface should communicate sophistication through:
+
+- Spatial depth.
+- Negative space.
+- Optical precision.
+- Natural motion.
+- Photographic composition.
+- Restrained lighting.
+- Minimal controls.
+
+The photographs are the artwork.
+
+The interface is the environment surrounding that artwork.
+
+---
+
+# 32. Development phases
+
+## Phase 1 — Spatial rendering prototype
+
+Implement:
+
+- Virtual camera.
+- Textured photograph planes.
+- Perspective projection.
+- Depth testing.
+- Multidirectional navigation.
+- Pinch-based depth movement.
+- Basic spatial arrangement.
+
+Validate the spatial experience before building secondary functionality.
+
+## Phase 2 — Visual craftsmanship
+
+Implement:
+
+- Glass materials.
+- Atmospheric attenuation.
+- Cinematic illumination.
+- Gyroscopic parallax.
+- Ambient floating.
+- Refined camera motion.
+- Minimal branding and controls.
+
+Perfect the signature aesthetic.
+
+## Phase 3 — Real media integration
+
+Implement:
+
+- MediaStore discovery.
+- Folder selection.
+- Permissions.
+- Thumbnail loading.
+- Spatial media indexing.
+- Persistent photograph positions.
+
+Replace all prototype assets with authorized local media.
+
+## Phase 4 — Focused media experience
+
+Implement:
+
+- Spatial photograph focus.
+- High-resolution viewing.
+- Zoom.
+- Video playback.
+- Contextual controls.
+- Return-to-void transitions.
+
+## Phase 5 — Customization
+
+Implement:
+
+- Live settings overlay.
+- Theme engine.
+- Spatial controls.
+- Motion controls.
+- Material controls.
+- Saved preferences.
+- Theme import and export.
+
+## Phase 6 — Complete gallery functionality
+
+Implement:
+
+- Search.
+- Albums.
+- Favorites.
+- Multi-selection.
+- Sharing.
+- Deletion.
+- Metadata.
+- Large-library navigation.
+
+## Phase 7 — Optimization and verification
+
+Test performance, memory usage, battery consumption, gesture reliability, accessibility and visual consistency.
+
+---
+
+# 33. Testing requirements
+
+Test the application with:
+
+- Empty media collection.
+- Small collection.
+- Hundreds of photographs.
+- Thousands of photographs.
+- More than 10,000 media items.
+- Mixed photograph aspect ratios.
+- Extremely large photographs.
+- Missing or corrupted media.
+- Videos.
+- Deleted files.
+- Newly added files.
+- Revoked permissions.
+- Limited media permissions.
+- Multiple selected folders.
+- Devices without suitable motion sensors.
+- Low-memory devices.
+- Different display densities.
+- Different screen aspect ratios.
+- Different refresh rates.
+- Application backgrounding.
+- Surface recreation.
+- Process recreation.
+
+Verify that photographs remain discoverable and the application remains responsive under realistic conditions.
+
+---
+
+# 34. Final visual acceptance criteria
+
+The application is visually successful only when:
+
+- Opening VOID feels like entering an infinite photographic dimension.
+- Photographs appear genuinely suspended in three-dimensional space.
+- Foreground and background photographs exhibit convincing parallax.
+- Camera movement feels natural and physically coherent.
+- The environment has no obvious visible boundaries.
+- Glass materials are subtle and optically refined.
+- Photograph content remains sharp and undistorted.
+- The arrangement appears organic but intentional.
+- Ambient floating communicates weightlessness.
+- Opening a photograph feels like travelling toward it.
+- Returning restores the original spatial position.
+- Settings remain integrated into the same visual environment.
+- Every theme preserves the core identity.
+- The application remains useful with large media collections.
+- The interface does not resemble a traditional gallery.
+- The experience feels premium even without decorative effects.
+
+---
+
+# 35. Final deliverables
+
+Provide:
+
+- Complete native Android source code.
+- Functional spatial rendering engine.
+- Fully implemented single-page interface.
+- Local media discovery.
+- Photograph and video viewing.
+- Album and search functionality.
+- Complete customization system.
+- Built-in themes.
+- Local preference persistence.
+- Performance quality controls.
+- Accessibility features.
+- Application icon resources.
+- Build configuration.
+- Installation instructions.
+- Technical documentation.
+- Debug APK where the development environment supports building it.
+- Actual application screenshots where testing is available.
+
+Report:
+
+- Architecture decisions.
+- Files created.
+- Features implemented.
+- Tests performed.
+- Measured performance results.
+- Remaining limitations.
+- Device compatibility considerations.
+
+Do not claim that untested functionality works.
+
+Do not stop after creating a static UI mockup.
+
+Build the actual functional Android application.
+
+---
+
+# 36. Final creative instruction
+
+Treat VOID as a piece of interactive digital art that also happens to be an exceptionally functional gallery application.
+
+Do not prioritize the number of features over the quality of the experience.
+
+Every photograph should feel like a memory suspended inside an endless dimension.
+
+Every gesture should feel like moving through that dimension.
+
+Every transition should preserve the illusion that the universe continues to exist beyond the screen.
+
+The darkness should feel intentional.
+
+The movement should feel natural.
+
+The glass should feel physical.
+
+The interface should feel almost invisible.
+
+The user should never feel that they are browsing files.
+
+They should feel that they are exploring their own universe.
+
+**Build VOID as a visual masterpiece.**
+
+**Memories without boundaries.**
